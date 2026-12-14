@@ -75,22 +75,43 @@ train = load_instances("data/train.json")
 
 ## 7. Baseline notu
 
-UCS (h=0) derin tahtalarda neredeyse tüm durum uzayını gezer. 5000 düğüm limitiyle çoğu tahtayı çözemez. UCS için ayrı bir yüksek limit (öneri: 200.000) veya "çözülen tahta oranı" raporlanır. Toplantıda karara bağlanacak.
+UCS (h=0) derin tahtalarda neredeyse tüm durum uzayını gezer. 5000 düğüm limitinde train kümesindeki 100 tahtadan yalnızca 1'ini çözdü (A*+Manhattan 90/100, A*+misplaced 25/100). Bu yüzden UCS için düğüm limiti 200.000 olarak kullanılır, tek koşu yapılır (deterministik, seed gerekmez). Yavaş kalırsa test kümesinin bir alt kümesiyle çalıştırılır ve çözülen tahta oranı da raporlanır.
 
-## 8. Eşit fitness bütçesi (öneri, toplantıda onaylanacak)
+## 8. Eşit fitness bütçesi (karar)
 
-Tüm evrimsel yöntemler (GA, kısıtlı GA, GP, rastgele arama) aynı sayıda `evaluate` çağrısı kullanır: [ ] çağrı. Her yöntem [ ] farklı seed ile çalıştırılır. Eğitim ve test düğüm limiti aynıdır: 5000 (öneri).
+Tüm evrimsel yöntemler (GA, kısıtlı GA, GP, rastgele arama) aynı bütçeyi kullanır: 144 çağrı (16 birey x (ilk popülasyon + 8 nesil)).
+
+**1 çağrı = bir adayın (bir h'nin) train.json'un tamamında (100 tahta) bir kez değerlendirilmesi.**
+
+Her yöntem 5 seed ile çalıştırılır: 0, 1, 2, 3, 4. Eğitim ve test düğüm limiti aynıdır: 5000. Baseline'lar (UCS, A*+Manhattan, A*+linear conflict) deterministiktir, seed gerekmez.
+
+Fitness formülü ve ceza değerleri her yöntemin kendi sorumluluğundadır ve raporda belirtilir:
+
+- GA: SUBOPT_PENALTY=200 (optimalden her fazla adım için), FAIL_PENALTY=5000 (çözülemezse)
+- GP: log10(düğüm) + göreli sapma cezası
+
+Yöntemler fitness değerine göre karşılaştırılmaz. Son karşılaştırma test.json (200 tahta, limit 5000) üzerinde şu ölçütlerle yapılır:
+
+- Ortalama düğüm sayısı
+- Çözülen oranı = çözülen tahta sayısı / 200
+- Optimal oranı = çözülenler içinde `cost == optimal` olanların oranı
+
+Ana karşılaştırmada GA ve GP yalnızca Bölüm 3'teki 3 özelliği kullanır. Özellik çıkarma (ablation) ve GP'nin 5 özellikli deneyi ek analizdir.
+
+Ölçüm (train, 100 tahta, limit 5000): Manhattan 6,7 sn (90/100 çözüldü), misplaced 11,1 sn (25/100), h=0 7,8 sn (1/100). Tahta başına yaklaşık 0,07-0,11 sn. Bütçe tahmini: bir çağrı yaklaşık 7-11 sn, bir koşu (144 çağrı) yaklaşık 15-25 dk, yöntem başına 5 seed yaklaşık 1,5-2 saat.
 
 ## 9. Dosyalar ve sorumlular
 
 | Dosya | Sorumlu |
 |---|---|
-| `puzzle.py`, `features.py`, `heuristics.py`, `search.py`, `evaluate.py`, `mock_evaluate.py`, `make_data.py`, `plots.py` | Kişi 1 |
-| `ga.py`, `fitness.py`, `ga_constrained.py`, `random_search.py` | Kişi 2 |
-| `gp_tree.py`, `gp.py`, `gp_fitness.py` | Kişi 3 |
-| `run_experiments.py`, `stats.py` | Kişi 4 |
+| `puzzle.py`, `features.py`, `heuristics.py`, `search.py`, `evaluate.py`, `mock_evaluate.py`, `make_data.py`, `plots.py` | Zeynep Ekinci |
+| `ga.py`, `fitness.py`, `ga_constrained.py`, `random_search.py` | Şevval Arslan |
+| `gp_tree.py`, `gp.py`, `gp_fitness.py` | Senanur Kurşun |
+| `run_experiments.py`, `stats.py` | Senanur Turunç |
 
 Veri: `data/`, grafikler: `figures/`, testler: `tests/`.
+
+GP sonuçları `best_gp_seed{N}.json` olarak kaydedilir. `from gp import load_tree` ile yüklenen ağaç doğrudan `h(state)` gibi çağrılabilir ve `evaluate`'e verilebilir.
 
 ## 10. Çalıştırma
 
@@ -103,4 +124,3 @@ python -m pytest tests
 
 - Ortak dosyalarda (`puzzle.py`, `features.py`, `evaluate.py`) imza değişikliği önce ekibe bildirilir.
 - Rastgelelik her zaman `random.Random(seed)` ile alınır, global `random` kullanılmaz.
-- Commit'ler küçük ve açıklayıcı olur.
