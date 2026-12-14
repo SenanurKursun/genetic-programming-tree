@@ -75,7 +75,8 @@ train = load_instances("data/train.json")
 
 ## 7. Baseline notu
 
-UCS (h=0) derin tahtalarda neredeyse tüm durum uzayını gezer. 5000 düğüm limitinde train kümesindeki 100 tahtadan yalnızca 1'ini çözdü (A*+Manhattan 90/100, A*+misplaced 25/100). Bu yüzden UCS için düğüm limiti 200.000 olarak kullanılır, tek koşu yapılır (deterministik, seed gerekmez). Yavaş kalırsa test kümesinin bir alt kümesiyle çalıştırılır ve çözülen tahta oranı da raporlanır.
+UCS (h=0) derin tahtalarda neredeyse tüm durum uzayını gezer. 5000 düğüm limitinde train kümesindeki 100 tahtadan yalnızca 1'ini çözdü (A*+Manhattan 90/100, A*+misplaced 25/100). Bu yüzden UCS için düğüm limiti 200.000 olarak kullanılır, tek koşu yapılır (deterministik, seed gerekmez). 
+UCS test.json'un tamamında (200 tahta) çalıştırıldı, 200/200 çözdü (190 sn).
 
 ## 8. Eşit fitness bütçesi (karar)
 
@@ -99,6 +100,14 @@ Yöntemler fitness değerine göre karşılaştırılmaz. Son karşılaştırma 
 Ana karşılaştırmada GA ve GP yalnızca Bölüm 3'teki 3 özelliği kullanır. Özellik çıkarma (ablation) ve GP'nin 5 özellikli deneyi ek analizdir.
 
 Ölçüm (train, 100 tahta, limit 5000): Manhattan 6,7 sn (90/100 çözüldü), misplaced 11,1 sn (25/100), h=0 7,8 sn (1/100). Tahta başına yaklaşık 0,07-0,11 sn. Bütçe tahmini: bir çağrı yaklaşık 7-11 sn, bir koşu (144 çağrı) yaklaşık 15-25 dk, yöntem başına 5 seed yaklaşık 1,5-2 saat.
+Ortalama düğüm sayısı, çözülemeyenler dahil tüm tahtalar üzerinden hesaplanır (limite dayanan tahta için düğüm sayısı limit kadardır).
+
+Baseline sonuçları (test.json, 200 tahta):
+| Yöntem | Limit | Ort. düğüm | Çözülen | Optimal |
+|---|---|---|---|---|
+| UCS | 200.000 | 94.601,5 | 1,000 | 1,000 |
+| A*+Manhattan | 5000 | 1.529,9 | 0,915 | 1,000 |
+| A*+linear_conflict | 5000 | 957,1 | 0,975 | 1,000 |
 
 ## 9. Dosyalar ve sorumlular
 
