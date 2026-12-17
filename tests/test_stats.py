@@ -49,3 +49,19 @@ def test_report_table_tek_seed_icin_std_yazmaz(tmp_path):
     _boards().to_csv(p, index=False)
     out = S.report_table([str(p)], out_path=None)
     assert "±" not in out.iloc[0]["Ort. düğüm"]
+
+
+def test_ablation_table_optimal_cozulenler_icinde(tmp_path):
+    p = tmp_path / "ab.csv"
+    pd.DataFrame([
+        dict(config="hepsi", method="ga_constrained", seed=0, val_mean_nodes=1000.0, val_solved_ratio=0.8,
+             val_optimal_ratio=0.8, admissible_on_val=True),
+        dict(config="hepsi", method="ga_constrained", seed=1, val_mean_nodes=2000.0, val_solved_ratio=0.6,
+             val_optimal_ratio=0.6, admissible_on_val=True),
+    ]).to_csv(p, index=False)
+    out = S.ablation_table(str(p), out_path=None)
+    r = out.iloc[0]
+    assert r["Seed sayısı"] == 2
+    assert r["Optimal oranı (çözülenler içinde)"] == "1.000 ± 0.000"   # 0.8/0.8 ve 0.6/0.6
+    assert r["Admissible"] == "2/2"
+    assert r["Ort. düğüm (val)"].startswith("1500.000")

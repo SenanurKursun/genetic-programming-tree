@@ -18,6 +18,7 @@ Deterministik yöntemlerde (UCS, A*+...) tek seed olduğu için std ve güven ar
 Komutlar:
   python stats.py report results.csv   # results_summary.csv yazar ve tabloyu basar
   python stats.py plot results.csv     # figures/main_comparison.png yazar
+  python stats.py ablation ablation_k2.csv   # ablation_summary.csv yazar (yalnızca doğrulama kümesi)
 """
 
 import numpy as np
@@ -216,6 +217,44 @@ def report_table(csv_paths, out_path="results_summary.csv"):
     return wide
 
 
+ABLATION_LABELS = {
+    "hepsi": "Tüm özellikler",
+    "manhattan_yok": "Manhattan çıkarıldı",
+    "misplaced_yok": "Misplaced çıkarıldı",
+    "blank_yok": "Blank çıkarıldı",
+}
+
+
+def ablation_table(path, out_path="ablation_summary.csv"):
+    """ablation_k2.csv -> özellik çıkarma tablosu. DİKKAT: bu dosyada yalnızca DOĞRULAMA (val) sonuçları var.
+    Optimal oranı çözülenler içinde verilir (val_optimal_ratio / val_solved_ratio).
+    Sütunlar: Yapılandırma, Yöntem, Seed sayısı, Ort. düğüm (val), Çözülen oranı, Optimal oranı (çözülenler içinde),
+    Admissible (kaç seed'de admissible)."""
+    df = pd.read_csv(path)
+    df["opt_solved"] = np.where(df["val_solved_ratio"] > 0, df["val_optimal_ratio"] / df["val_solved_ratio"], np.nan)
+    df["adm"] = df["admissible_on_val"].astype(str).str.lower().eq("true")
+
+    def fmt(g, col):
+        r = mean_std_ci(g[col])
+        return f"{r['mean']:.3f} ± {r['std']:.3f}" if r["n"] > 1 else f"{r['mean']:.3f}"
+
+    rows = []
+    for (cfg, method), g in df.groupby(["config", "method"], sort=False):
+        rows.append({
+            "Yapılandırma": ABLATION_LABELS.get(cfg, cfg),
+            "Yöntem": METHOD_LABELS.get(method, method),
+            "Seed sayısı": len(g),
+            "Ort. düğüm (val)": fmt(g, "val_mean_nodes"),
+            "Çözülen oranı": fmt(g, "val_solved_ratio"),
+            "Optimal oranı (çözülenler içinde)": fmt(g, "opt_solved"),
+            "Admissible": f"{int(g['adm'].sum())}/{len(g)}",
+        })
+    out = pd.DataFrame(rows)
+    if out_path:
+        out.to_csv(out_path, index=False, encoding="utf-8-sig")
+    return out
+
+
 def plot_main(csv_paths, out_path="figures/main_comparison.png"):
     """Ana karşılaştırma şekli (test kümesi).
     Sol: ortalama düğüm sayısı (log eksen; GA/rastgele aramada seed'ler arası %95 güven aralığı).
@@ -277,6 +316,11 @@ def plot_main(csv_paths, out_path="figures/main_comparison.png"):
 
 if __name__ == "__main__":
     import sys
+
+    if len(sys.argv) > 2 and sys.argv[1] == "ablation":
+        print(ablation_table(sys.argv[2]).to_string(index=False))
+        print("\nablation_summary.csv yazıldı")
+        sys.exit(0)
 
     if len(sys.argv) > 2 and sys.argv[1] == "plot":
         print(plot_main(sys.argv[2:]), "yazıldı")
