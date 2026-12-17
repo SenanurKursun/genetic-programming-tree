@@ -1,14 +1,25 @@
-"""Rastgele ağırlık araması: GA ile AYNI sayıda fitness çağrısı (eşit bütçe)."""
+"""Rastgele Ağırlık Araması (Random Search Baseline).
+
+Amaç: GA ile birebir AYNI fitness çağrısı bütçesini (`budget`, örn. 16 * 9 = 144)
+kullanarak, evrimsel operatörlerin (seçim, çaprazlama, mutasyon) gerçekten
+rastgele denemeden daha iyi olup olmadığını ölçmek.
+"""
 import random
 
 
 def random_search(fitness_fn, init_fn, budget, repair=None, seed=0):
+    """`budget` kadar rastgele ağırlık vektörü dener ve en düşük fitness'lısını döndürür."""
     rng = random.Random(seed)
-    repair = repair or (lambda x: x)
-    best, best_f = None, float("inf")
+    repair_fn = repair or (lambda weights: weights)
+
+    best_weights = None
+    best_fitness = float("inf")
+
     for _ in range(budget):
-        w = repair(init_fn(rng))
-        f = fitness_fn(w)
-        if f < best_f:
-            best, best_f = w, f
-    return best, best_f
+        candidate_weights = repair_fn(init_fn(rng))
+        candidate_fitness = fitness_fn(candidate_weights)
+        if candidate_fitness < best_fitness:
+            best_weights = candidate_weights
+            best_fitness = candidate_fitness
+
+    return best_weights, best_fitness
