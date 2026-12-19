@@ -56,6 +56,33 @@ def plot_metric(mean, std, metric, ylabel, title, filename, log=False):
     fig.savefig(FIG_DIR / filename, dpi=150)
     plt.close(fig)
 
+# history_main.csv'den nesil bazlı yakınsama grafiği çizer.
+# Her yöntem kendi panelinde, kendi y ekseniyle çizilir: yöntemlerin fitness ölçekleri
+# çok farklı olduğundan ortak eksende biri düz görünüyor.
+# Çizgi: en iyi fitness'ın seed'ler arası ortalaması, gölge: std. Düşük = iyi
+def plot_convergence(history_path, filename="convergence.png"):
+    df = pd.read_csv(history_path)
+    needed = ["method", "seed", "generation", "best_fitness"]
+    missing = [c for c in needed if c not in df.columns]
+    if missing:
+        raise ValueError(f"history CSV'de eksik sütunlar: {missing}")
+
+    methods = list(df["method"].unique())
+    fig, axes = plt.subplots(1, len(methods), figsize=(5 * len(methods), 4.5), squeeze=False)
+    for ax, method in zip(axes[0], methods):
+        g = df[df["method"] == method]
+        # Aynı nesildeki seed'lerin ortalaması ve std'si
+        s = g.groupby("generation")["best_fitness"].agg(["mean", "std"]).fillna(0.0)
+        ax.plot(s.index, s["mean"], marker="o")
+        ax.fill_between(s.index, s["mean"] - s["std"], s["mean"] + s["std"], alpha=0.2)
+        ax.set_title(method)
+        ax.set_xlabel("Nesil (0 = ilk popülasyon)")
+        ax.set_ylabel("En iyi fitness (düşük = iyi)")
+    fig.suptitle("GA yakınsaması (seed ortalaması ± std)")
+    fig.tight_layout()
+    FIG_DIR.mkdir(exist_ok=True)
+    fig.savefig(FIG_DIR / filename, dpi=150)
+    plt.close(fig)
 
 def make_all(csv_path):
     df = load_results(csv_path)  # CSV dosyasındaki deney sonuçlarını yükler
@@ -102,7 +129,10 @@ def make_mock(path, n_boards=200):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--mock":  # Komut satırında --mock parametresi verilmişse örnek veri oluşturur
+    if len(sys.argv) > 2 and sys.argv[1] == "--history":
+        plot_convergence(sys.argv[2])
+        sys.exit(0)
+    elif len(sys.argv) > 1 and sys.argv[1] == "--mock":  # Komut satırında --mock parametresi verilmişse örnek veri oluşturur
         FIG_DIR.mkdir(exist_ok=True)
         mock_path = FIG_DIR / "mock_results.csv"
         make_mock(mock_path)  # Sahte deney verilerini üretir
