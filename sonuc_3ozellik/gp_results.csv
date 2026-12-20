@@ -1,0 +1,8 @@
+seed,expression,train_fitness,size,test_solved_rate,test_mean_expanded,test_optimal_rate,test_mean_time_s
+0,(manhattan / 0.98),2.6582,3,0.985,819.06,0.985,0.00261
+1,(manhattan * 1.23),2.6732,3,0.985,766.01,0.955,0.00237
+2,(1.63 * manhattan),2.7884,3,1.0,578.0,0.66,0.00178
+3,(manhattan + (manhattan - misplaced)),2.7527,5,1.0,457.1,0.64,0.00145
+4,((1.74 * manhattan) - misplaced),2.6469,5,0.995,609.9,0.825,0.002
+baseline_manhattan,manhattan,,1,0.915,1529.89,0.915,0.00514
+baseline_linear_conflict,linear_conflict,,1,0.975,957.12,0.975,0.0091

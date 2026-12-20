@@ -1,0 +1,80 @@
+{
+  "seed": 4,
+  "fitness": 2.3881200380352667,
+  "expression": "(((((min(out_row_col, misplaced) * (1.19 + out_row_col)) * min(conflicts, 1.27)) + manhattan) / (1.19 + out_row_col)) + manhattan)",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "op": "/",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      {
+                        "op": "min",
+                        "args": [
+                          {
+                            "term": "out_row_col"
+                          },
+                          {
+                            "term": "misplaced"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "+",
+                        "args": [
+                          {
+                            "const": 1.19
+                          },
+                          {
+                            "term": "out_row_col"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "term": "conflicts"
+                      },
+                      {
+                        "const": 1.27
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "term": "manhattan"
+              }
+            ]
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "const": 1.19
+              },
+              {
+                "term": "out_row_col"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "term": "manhattan"
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "seed": 2,
+  "fitness": 2.9106667244388458,
+  "expression": "max(max((max(max((conflicts * out_row_col), max(out_row_col, blank)), conflicts) * (blank / blank)), ((1.51 / conflicts) * max(out_row_col, blank))), max((min(conflicts, out_row_col) * (max(manhattan, out_row_col) * (misplaced / misplaced))), max((max(manhattan, out_row_col) * (misplaced / misplaced)), max(out_row_col, blank))))",
+  "tree": {
+    "op": "max",
+    "args": [
+      {
+        "op": "max",
+        "args": [
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "op": "*",
+                        "args": [
+                          {
+                            "term": "conflicts"
+                          },
+                          {
+                            "term": "out_row_col"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "term": "out_row_col"
+                          },
+                          {
+                            "term": "blank"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "term": "conflicts"
+                  }
+                ]
+              },
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "term": "blank"
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "const": 1.51
+                  },
+                  {
+                    "term": "conflicts"
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "term": "out_row_col"
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "max",
+        "args": [
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "term": "out_row_col"
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "term": "manhattan"
+                      },
+                      {
+                        "term": "out_row_col"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "/",
+                    "args": [
+                      {
+                        "term": "misplaced"
+                      },
+                      {
+                        "term": "misplaced"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "max",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "term": "manhattan"
+                      },
+                      {
+                        "term": "out_row_col"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "/",
+                    "args": [
+                      {
+                        "term": "misplaced"
+                      },
+                      {
+                        "term": "misplaced"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "term": "out_row_col"
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

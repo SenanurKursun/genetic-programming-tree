@@ -1,0 +1,56 @@
+{
+  "seed": 2,
+  "fitness": 2.4077546890039794,
+  "expression": "(((conflicts / 1.52) * manhattan) + ((conflicts / 1.52) + (manhattan * 1.36)))",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "op": "*",
+        "args": [
+          {
+            "op": "/",
+            "args": [
+              {
+                "term": "conflicts"
+              },
+              {
+                "const": 1.52
+              }
+            ]
+          },
+          {
+            "term": "manhattan"
+          }
+        ]
+      },
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "/",
+            "args": [
+              {
+                "term": "conflicts"
+              },
+              {
+                "const": 1.52
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "term": "manhattan"
+              },
+              {
+                "const": 1.36
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

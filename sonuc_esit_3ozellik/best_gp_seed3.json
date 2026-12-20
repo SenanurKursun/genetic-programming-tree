@@ -1,0 +1,32 @@
+{
+  "seed": 3,
+  "fitness": 2.7532125239279446,
+  "expression": "((0.77 + manhattan) * min(1.22, manhattan))",
+  "tree": {
+    "op": "*",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "const": 0.77
+          },
+          {
+            "term": "manhattan"
+          }
+        ]
+      },
+      {
+        "op": "min",
+        "args": [
+          {
+            "const": 1.22
+          },
+          {
+            "term": "manhattan"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+seed,expression,train_fitness,size,test_solved_rate,test_mean_expanded,test_optimal_rate,test_mean_time_s
+0,"(((conflicts + manhattan) - max(out_row_col, 0.14)) - (0.14 - (conflicts + (conflicts + manhattan))))",2.3348,15,1.0,228.13,0.95,0.00097
+1,"(((manhattan + (manhattan / out_row_col)) + (max((0.22 - manhattan), (blank / blank)) * conflicts)) + (((manhattan / out_row_col) / min(0.5, manhattan)) * conflicts))",2.324,25,1.0,327.19,0.985,0.00181
+2,(((conflicts / 1.52) * manhattan) + ((conflicts / 1.52) + (manhattan * 1.36))),2.4078,13,1.0,184.31,0.655,0.0008
+3,"(((max(manhattan, misplaced) + max(manhattan, manhattan)) / misplaced) + ((((max(manhattan, manhattan) + (max(blank, manhattan) + min(blank, manhattan))) / misplaced) + ((max(manhattan, misplaced) + conflicts) + conflicts)) + conflicts))",2.2653,33,1.0,199.16,0.87,0.00125
+4,"(((((min(out_row_col, misplaced) * (1.19 + out_row_col)) * min(conflicts, 1.27)) + manhattan) / (1.19 + out_row_col)) + manhattan)",2.3881,19,1.0,247.56,0.89,0.00125
+baseline_manhattan,manhattan,,1,0.915,1529.89,0.915,0.00516
+baseline_linear_conflict,linear_conflict,,1,0.975,957.12,0.975,0.00908

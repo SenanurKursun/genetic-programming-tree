@@ -1,0 +1,144 @@
+{
+  "seed": 1,
+  "fitness": 2.4656185049481434,
+  "expression": "((((conflicts + 1.1) * max(0.53, out_row_col)) - (((out_row_col - manhattan) - 1.15) + (conflicts + 1.1))) - (((out_row_col - manhattan) - 1.15) + (((max(misplaced, 1.6) * max(blank, blank)) / blank) / manhattan)))",
+  "tree": {
+    "op": "-",
+    "args": [
+      {
+        "op": "-",
+        "args": [
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "const": 1.1
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "const": 0.53
+                  },
+                  {
+                    "term": "out_row_col"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "op": "-",
+                    "args": [
+                      {
+                        "term": "out_row_col"
+                      },
+                      {
+                        "term": "manhattan"
+                      }
+                    ]
+                  },
+                  {
+                    "const": 1.15
+                  }
+                ]
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "const": 1.1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "-",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "term": "out_row_col"
+                  },
+                  {
+                    "term": "manhattan"
+                  }
+                ]
+              },
+              {
+                "const": 1.15
+              }
+            ]
+          },
+          {
+            "op": "/",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "term": "misplaced"
+                          },
+                          {
+                            "const": 1.6
+                          }
+                        ]
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "term": "blank"
+                          },
+                          {
+                            "term": "blank"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              },
+              {
+                "term": "manhattan"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

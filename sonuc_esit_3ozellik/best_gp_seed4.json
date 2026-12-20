@@ -1,0 +1,32 @@
+{
+  "seed": 4,
+  "fitness": 2.7783223804201524,
+  "expression": "(max(1.96, manhattan) * (0.11 + 1.35))",
+  "tree": {
+    "op": "*",
+    "args": [
+      {
+        "op": "max",
+        "args": [
+          {
+            "const": 1.96
+          },
+          {
+            "term": "manhattan"
+          }
+        ]
+      },
+      {
+        "op": "+",
+        "args": [
+          {
+            "const": 0.11
+          },
+          {
+            "const": 1.35
+          }
+        ]
+      }
+    ]
+  }
+}

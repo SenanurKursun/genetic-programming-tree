@@ -1,0 +1,136 @@
+{
+  "seed": 3,
+  "fitness": 2.2652674274116382,
+  "expression": "(((max(manhattan, misplaced) + max(manhattan, manhattan)) / misplaced) + ((((max(manhattan, manhattan) + (max(blank, manhattan) + min(blank, manhattan))) / misplaced) + ((max(manhattan, misplaced) + conflicts) + conflicts)) + conflicts))",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "op": "/",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "term": "manhattan"
+                  },
+                  {
+                    "term": "misplaced"
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "term": "manhattan"
+                  },
+                  {
+                    "term": "manhattan"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "term": "misplaced"
+          }
+        ]
+      },
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "op": "+",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "term": "manhattan"
+                          },
+                          {
+                            "term": "manhattan"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "+",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "term": "blank"
+                              },
+                              {
+                                "term": "manhattan"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "min",
+                            "args": [
+                              {
+                                "term": "blank"
+                              },
+                              {
+                                "term": "manhattan"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "term": "misplaced"
+                  }
+                ]
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "op": "+",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "term": "manhattan"
+                          },
+                          {
+                            "term": "misplaced"
+                          }
+                        ]
+                      },
+                      {
+                        "term": "conflicts"
+                      }
+                    ]
+                  },
+                  {
+                    "term": "conflicts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "term": "conflicts"
+          }
+        ]
+      }
+    ]
+  }
+}

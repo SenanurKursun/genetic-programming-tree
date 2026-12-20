@@ -1,0 +1,64 @@
+{
+  "seed": 0,
+  "fitness": 2.334767511748756,
+  "expression": "(((conflicts + manhattan) - max(out_row_col, 0.14)) - (0.14 - (conflicts + (conflicts + manhattan))))",
+  "tree": {
+    "op": "-",
+    "args": [
+      {
+        "op": "-",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "term": "conflicts"
+              },
+              {
+                "term": "manhattan"
+              }
+            ]
+          },
+          {
+            "op": "max",
+            "args": [
+              {
+                "term": "out_row_col"
+              },
+              {
+                "const": 0.14
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "-",
+        "args": [
+          {
+            "const": 0.14
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "term": "conflicts"
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "term": "manhattan"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

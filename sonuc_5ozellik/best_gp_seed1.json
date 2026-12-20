@@ -1,0 +1,104 @@
+{
+  "seed": 1,
+  "fitness": 2.3239733857518754,
+  "expression": "(((manhattan + (manhattan / out_row_col)) + (max((0.22 - manhattan), (blank / blank)) * conflicts)) + (((manhattan / out_row_col) / min(0.5, manhattan)) * conflicts))",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "term": "manhattan"
+              },
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "term": "manhattan"
+                  },
+                  {
+                    "term": "out_row_col"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "-",
+                    "args": [
+                      {
+                        "const": 0.22
+                      },
+                      {
+                        "term": "manhattan"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "/",
+                    "args": [
+                      {
+                        "term": "blank"
+                      },
+                      {
+                        "term": "blank"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "term": "conflicts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "*",
+        "args": [
+          {
+            "op": "/",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "term": "manhattan"
+                  },
+                  {
+                    "term": "out_row_col"
+                  }
+                ]
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "const": 0.5
+                  },
+                  {
+                    "term": "manhattan"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "term": "conflicts"
+          }
+        ]
+      }
+    ]
+  }
+}

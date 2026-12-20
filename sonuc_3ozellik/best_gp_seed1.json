@@ -1,0 +1,16 @@
+{
+  "seed": 1,
+  "fitness": 2.6731813163325704,
+  "expression": "(manhattan * 1.23)",
+  "tree": {
+    "op": "*",
+    "args": [
+      {
+        "term": "manhattan"
+      },
+      {
+        "const": 1.23
+      }
+    ]
+  }
+}

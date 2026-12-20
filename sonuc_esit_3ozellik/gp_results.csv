@@ -1,0 +1,8 @@
+seed,expression,train_fitness,size,test_solved_rate,test_mean_expanded,test_optimal_rate,test_mean_time_s
+0,(1.6 * manhattan),2.8678,3,1.0,594.35,0.675,0.00179
+1,((manhattan + misplaced) - (misplaced / manhattan)),2.9354,7,0.985,807.23,0.82,0.00299
+2,(manhattan + manhattan),3.0827,3,1.0,447.77,0.52,0.00137
+3,"((0.77 + manhattan) * min(1.22, manhattan))",2.7532,7,0.985,781.6,0.965,0.00266
+4,"(max(1.96, manhattan) * (0.11 + 1.35))",2.7783,7,1.0,670.88,0.845,0.0022
+baseline_manhattan,manhattan,,1,0.915,1529.89,0.915,0.00512
+baseline_linear_conflict,linear_conflict,,1,0.975,957.12,0.975,0.0091

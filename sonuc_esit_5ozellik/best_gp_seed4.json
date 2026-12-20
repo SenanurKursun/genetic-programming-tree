@@ -1,0 +1,104 @@
+{
+  "seed": 4,
+  "fitness": 3.230453955600496,
+  "expression": "((((manhattan - blank) * (0.62 * blank)) + ((1.59 * 0.93) - (conflicts * misplaced))) - (blank * ((1.59 * 0.93) - (conflicts * misplaced))))",
+  "tree": {
+    "op": "-",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "term": "manhattan"
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "const": 0.62
+                  },
+                  {
+                    "term": "blank"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "-",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "const": 1.59
+                  },
+                  {
+                    "const": 0.93
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "term": "misplaced"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "*",
+        "args": [
+          {
+            "term": "blank"
+          },
+          {
+            "op": "-",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "const": 1.59
+                  },
+                  {
+                    "const": 0.93
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "term": "conflicts"
+                  },
+                  {
+                    "term": "misplaced"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

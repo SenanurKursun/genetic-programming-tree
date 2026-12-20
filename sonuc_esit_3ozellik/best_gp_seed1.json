@@ -1,0 +1,32 @@
+{
+  "seed": 1,
+  "fitness": 2.9353542267275134,
+  "expression": "((manhattan + misplaced) - (misplaced / manhattan))",
+  "tree": {
+    "op": "-",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "term": "manhattan"
+          },
+          {
+            "term": "misplaced"
+          }
+        ]
+      },
+      {
+        "op": "/",
+        "args": [
+          {
+            "term": "misplaced"
+          },
+          {
+            "term": "manhattan"
+          }
+        ]
+      }
+    ]
+  }
+}

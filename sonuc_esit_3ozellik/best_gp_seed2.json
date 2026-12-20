@@ -1,0 +1,16 @@
+{
+  "seed": 2,
+  "fitness": 3.082706068922112,
+  "expression": "(manhattan + manhattan)",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "term": "manhattan"
+      },
+      {
+        "term": "manhattan"
+      }
+    ]
+  }
+}
