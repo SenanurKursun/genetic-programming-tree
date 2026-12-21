@@ -9,7 +9,7 @@ Sütunlar:  method, seed, board_id, solved, cost, nodes, time, optimal
   seed             : baseline'larda 0 (deterministik)
 
 Yöntem adları: UCS, A*+Manhattan, A*+linear_conflict, GA, GA_constrained, Random
-(GP sonuçları gelince buraya eklenecek).
+GP: Kişi 3'ün sonuc_esit_3ozellik/best_gp_seed*.json ağaçları (5 seed).
 
 GA, GA_constrained ve Random: results_main.csv'deki en iyi ağırlıklar (her seed için) test.json'da
 tahta tahta yeniden değerlendirilir. Ağırlıklar CSV'ye 4 basamakla yazıldığı için ortalama düğüm,
@@ -27,6 +27,9 @@ from evaluate import evaluate
 from fitness import make_h
 from heuristics import zero, manhattan, linear_conflict
 from make_data import load_instances
+import gp_tree
+from gp import load_tree
+from features import FEATURE_NAMES
 
 # (ad, sezgisel, düğüm limiti) - limitler README Bölüm 7-8'e göre
 BASELINES = [
@@ -79,6 +82,14 @@ def main():
         print(f"{name:20s} seed={seed} ort. düğüm={mean_nodes:9.1f} (results_main.csv: "
               f"{float(r['test_mean_nodes']):.1f}, fark {fark:.3f}){'  <-- KONTROL ET' if fark > 1 else ''}",
               flush=True)
+
+    # GP: Kişi 3'ün eşit bütçeli 3 özellikli koşusundaki en iyi ağaçlar (her seed için)
+    gp_tree.use_features(FEATURE_NAMES)
+    for seed in range(5):
+        tree = load_tree(f"sonuc_esit_3ozellik/best_gp_seed{seed}.json")
+        res = evaluate(tree, test, node_limit=NODE_LIMIT)
+        rows += board_rows("GP", seed, res)
+        print(f"GP                   seed={seed} ort. düğüm={sum(x['nodes'] for x in res) / len(res):9.1f}", flush=True)
 
     with open(a.out, "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)

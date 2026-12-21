@@ -1,0 +1,9 @@
+﻿Yapılandırma,Yöntem,Seed sayısı,Ort. düğüm (val),Çözülen oranı,Optimal oranı (çözülenler içinde),Admissible
+Tüm özellikler,Kısıtsız GA,3,668.070 ± 78.537,0.993 ± 0.012,0.698 ± 0.050,0/3
+Tüm özellikler,Kısıtlı GA,3,2014.217 ± 486.078,0.850 ± 0.072,1.000 ± 0.000,3/3
+Manhattan çıkarıldı,Kısıtsız GA,3,2839.333 ± 165.001,0.690 ± 0.056,0.670 ± 0.051,0/3
+Manhattan çıkarıldı,Kısıtlı GA,3,3998.580 ± 29.583,0.310 ± 0.000,1.000 ± 0.000,3/3
+Misplaced çıkarıldı,Kısıtsız GA,3,561.560 ± 26.688,1.000 ± 0.000,0.680 ± 0.165,0/3
+Misplaced çıkarıldı,Kısıtlı GA,3,1603.860 ± 241.050,0.910 ± 0.052,1.000 ± 0.000,3/3
+Blank çıkarıldı,Kısıtsız GA,3,579.363 ± 70.648,1.000 ± 0.000,0.643 ± 0.211,0/3
+Blank çıkarıldı,Kısıtlı GA,3,1500.283 ± 294.015,0.933 ± 0.064,1.000 ± 0.000,3/3
