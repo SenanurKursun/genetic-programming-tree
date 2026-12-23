@@ -124,9 +124,44 @@ GP sonuçları `best_gp_seed{N}.json` olarak kaydedilir. `from gp import load_tr
 
 ## 10. Çalıştırma
 
-```
+Ortam kurulumu ve testler:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install pytest numpy pandas scipy matplotlib
+
 python make_data.py
 python -m pytest tests
+```
+
+### Hızlı demo (mevcut sonuç dosyalarını ezmeden)
+
+```bash
+# GA, kısıtlı GA ve rastgele arama hızlı eğitim demosu
+python run_k2.py --pop 6 --gens 2 --train-n 20 --seeds 0 --out /tmp/demo_k2.csv --hist /tmp/demo_hist.csv
+
+# Tüm yöntemlerin 200 test tahtasında değerlendirilmesi (UCS hariç, ~15-20 sn)
+python run_experiments.py --skip-ucs --out /tmp/demo_results.csv
+
+# Özet tablo ve karşılaştırma grafiği
+python stats.py report /tmp/demo_results.csv
+python stats.py plot /tmp/demo_results.csv
+```
+
+### Tam deneyler
+
+```bash
+# GA, kısıtlı GA ve rastgele arama (5 seed)
+python run_k2.py --pop 16 --gens 8 --seeds 0 1 2 3 4 --test --out results_main.csv --hist history_main.csv
+
+# GP (5 seed)
+python run_seeds.py
+
+# UCS dahil tüm yöntemlerin test.json değerlendirmesi ve sonuç dosyaları
+python run_experiments.py
+python stats.py report results.csv
+python stats.py plot results.csv
 ```
 
 ## 11. Çalışma kuralları
